@@ -34,7 +34,7 @@ def as_a_dict_of_2_dimensional_array(
         content, sheet_name=constants.DEFAULT_NAME,
         **keywords):
     if isinstance(content, list):
-        if isinstance(content[0], list):
+        if not content or isinstance(content[0], list):
             array_reader = ArrayReader(content, **keywords)
             return {sheet_name: array_reader.to_array()}
         elif isinstance(content[0], dict):
