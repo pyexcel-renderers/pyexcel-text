@@ -36,5 +36,7 @@ def tabulating(sheet, file_type, write_title):
     content += tabulate.tabulate(
         table,
         tablefmt=file_type,
+        # tabulate's default "g" keeps 6 digits: 1234567.89 is 1.23457e+06
+        floatfmt=".15g",
         **keywords)
     return content
