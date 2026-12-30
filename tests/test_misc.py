@@ -63,3 +63,19 @@ def test_titled_records_custom_headers():
     book = p.get_book(file_type='json', file_content=content,
                       custom_headers=['b', 'a'])
     eq_(book.to_dict(), {'sales': [['b', 'a'], [2, 1]]})
+
+
+def test_book_with_empty_sheets_round_trip():
+    for sheets in [
+        {'Blank': [], 'Stock': [['part', 'qty'], ['Bolt', 5]]},
+        {'Blank': [], 'Empty': [], 'Stock': [['part', 'qty']]},
+    ]:
+        book = p.get_book(bookdict=sheets)
+        again = p.get_book(file_type='json', file_content=book.json)
+        eq_(again.to_dict(), sheets)
+
+
+def test_empty_first_column():
+    content = '{"a": [], "b": [1, 2]}'
+    sheet = p.get_sheet(file_type='json', file_content=content)
+    eq_(sheet.to_array(), [['a', 'b'], ['', 1], ['', 2]])
