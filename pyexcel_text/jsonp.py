@@ -45,7 +45,9 @@ def as_a_dict_of_2_dimensional_array(
     elif isinstance(content, dict):
         try:
             keys = list(content.keys())
-            first_item = content.get(keys[0])[0]
+            # An empty sheet says nothing about the structure of the others.
+            filled = [key for key in keys if content[key] != []]
+            first_item = content[(filled or keys)[0]][0]
         except Exception as e:
             print(e)
             raise
