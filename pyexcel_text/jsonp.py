@@ -49,6 +49,16 @@ def as_a_dict_of_2_dimensional_array(
         except Exception as e:
             print(e)
             raise
+        # A titled sheet with column names is exported as {title: records}.
+        records = content[keys[0]]
+        if (len(content) == 1 and isinstance(records, list)
+                and all(isinstance(row, dict) for row in records)):
+            if keywords.get('custom_headers') is None:
+                keywords['custom_headers'] = sorted({
+                    key for row in records for key in row
+                })
+            reader = RecordsReader(records, **keywords)
+            return {keys[0]: reader.to_array()}
         if isinstance(first_item, list):
             bookdict = BookDictSource(content, **keywords)
             return bookdict.get_data()

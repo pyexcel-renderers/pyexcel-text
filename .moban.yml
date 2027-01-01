@@ -1,15 +1,9 @@
+overrides: "git://github.com/pyexcel/pyexcel-mobans!/mobanfile.yaml"
 configuration:
-  configuration_dir: "commons/config"
-  template_dir:
-  - "commons/templates"
-  - "setupmobans/templates"
-  - ".moban.d"
   configuration: pyexcel_text.yml
 targets:
   - README.rst: README.rst
   - setup.py: setup.py
-  - .travis.yml: travis.yml
-  - requirements.txt: requirements.txt.jj2
   - min_requirements.txt: min_requirements.txt.jj2
   - LICENSE: NEW_BSD_LICENSE.jj2
   - MANIFEST.in: MANIFEST.in.jj2

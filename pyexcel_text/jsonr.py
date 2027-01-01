@@ -33,7 +33,9 @@ def jsonify(sheet, file_type, write_title):
         if colnames and rownames:
             table = dict((row[0], dict(zip(colnames, row[1:])))
                          for row in table[1:])
-        elif colnames or rownames:
+        elif colnames:
+            table = list(sheet.to_records())
+        elif rownames:
             table = list(sheet.to_records())
     else:
         table = list(table)
