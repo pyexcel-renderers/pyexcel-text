@@ -97,7 +97,10 @@ def detect_format(content_generator):
     This function need to make sheet.ndjson to work
     """
     struct = AUTO_DETECT
-    first_line = next(content_generator)
+    try:
+        first_line = next(content_generator)
+    except StopIteration:
+        return ARRAY, content_generator
     if isinstance(first_line, list):
         struct = ARRAY
     elif isinstance(first_line, dict):

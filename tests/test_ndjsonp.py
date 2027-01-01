@@ -110,6 +110,10 @@ class TestMedia:
     def setUp(self):
         self.parser = JsonParser("json")
 
+    def test_empty_input(self):
+        result = self.parser.parse_file_content('', sheet_name='empty')
+        eq_(list(result['empty']), [])
+
     def test_file(self):
         self.content = self.parser.parse_file(get_file("array.ndjson"),
                                               on_demand=True,

@@ -174,6 +174,15 @@ class TestJSON(TestIO):
     TABLEFMT = 'json'
     expected_results = EXPECTED_RESULTS['json']
 
+    def test_named_columns_without_title(self):
+        pe.save_as(array=[['id', 'label'], [1, 'one'], [2, 'two']],
+                   name_columns_by_row=0, dest_file_name=self.testfile,
+                   dest_write_title=False)
+        with open(self.testfile, 'r') as stream:
+            self.assertEqual(json.load(stream), [
+                {'id': 1, 'label': 'one'}, {'id': 2, 'label': 'two'}
+            ])
+
     def _check_test_file(self, name):
         with open(self.testfile, "r") as f:
             json.load(f)
